@@ -13,7 +13,7 @@ import json
 import math
 import re
 import unicodedata
-import urllib.request
+from .asset_download import download_asset
 from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 
@@ -84,12 +84,8 @@ def parse_feed(raw, season):
 
 def download(season, as_of, timeout=35):
     uri = URL.format(season=season)
-    req = urllib.request.Request(uri, headers={
-        "User-Agent": "AAA-Fantasy-Workload/1.0", "Accept": "application/octet-stream"})
-    with urllib.request.urlopen(req, timeout=timeout) as res:
-        data = res.read(12_000_000 + 1)
-    if len(data) > 12_000_000:
-        raise ValueError("nflverse feed exceeds allowed size")
+    data = download_asset(uri, user_agent="AAA-Fantasy-Workload/1.0",
+                          timeout=timeout, max_bytes=12_000_000)
     return parse_feed(data, season), {
         "url": uri, "fetched_at_utc": as_of,
         "sha256": hashlib.sha256(data).hexdigest(),

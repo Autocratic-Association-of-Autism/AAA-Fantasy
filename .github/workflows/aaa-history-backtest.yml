@@ -15,6 +15,9 @@ on:
       - '.github/workflows/aaa-history-backtest.yml'
       - 'analysis/historical_aaa_export.py'
       - 'analysis/historical_decision_compare.py'
+      - 'analysis/aaa_engine/workload.py'
+      - 'analysis/aaa_engine/asset_download.py'
+      - 'analysis/aaa_engine/tests/test_asset_download.py'
       - 'analysis/aaa_engine/game_environment.py'
       - 'analysis/aaa_engine/game_environment_backtest.py'
 
@@ -36,6 +39,10 @@ jobs:
           python-version: '3.12'
       - name: Install archive and comparison dependencies
         run: python -m pip install numpy espn-api
+      - name: Test NFL release asset download recovery
+        env:
+          PYTHONPATH: analysis
+        run: python -m unittest discover -s analysis/aaa_engine/tests -p test_asset_download.py -v
       - name: Export previous AAA regular-season rosters
         env:
           ESPN_SWID: ${{ secrets.ESPN_SWID }}

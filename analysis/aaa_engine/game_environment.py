@@ -14,7 +14,7 @@ import gzip
 import hashlib
 import io
 import math
-import urllib.request
+from .asset_download import download_asset
 from collections import defaultdict
 
 from .engine import team_key
@@ -160,12 +160,8 @@ def parse_pbp(raw, season, cutoff):
 
 def download_pbp(season,cutoff,as_of,timeout=60):
     url=PBP_URL.format(season=season)
-    req=urllib.request.Request(url,headers={
-        "User-Agent":"AAA-Game-Environment/1.0","Accept":"application/octet-stream"})
-    with urllib.request.urlopen(req,timeout=timeout) as resp:
-        raw=resp.read(48_000_001)
-    if len(raw)>48_000_000:
-        raise ValueError("PBP compressed source exceeds 48 MB")
+    raw=download_asset(url, user_agent="AAA-Game-Environment/1.0",
+                       timeout=timeout, max_bytes=48_000_000)
     parsed=parse_pbp(raw,season,cutoff)
     source={"url":url,"sha256":hashlib.sha256(raw).hexdigest(),
             "retrieved_at_utc":as_of,"licence":"nflverse CC BY 4.0",
