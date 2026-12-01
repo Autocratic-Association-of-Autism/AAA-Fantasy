@@ -13,11 +13,8 @@ on:
     paths:
       - 'analysis/aaa_engine/**'
       - '.github/workflows/aaa-forecast.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'analysis/aaa_engine/**'
-      - '.github/workflows/aaa-forecast.yml'
+# Main-branch model changes trigger ESPN Fantasy Export instead; the
+# successful export then triggers this workflow with the exact run ID.
 
 # Frequent model commits should not run many simultaneous downloads of the
 # same large ESPN export artifact; keep only the latest workflow execution.

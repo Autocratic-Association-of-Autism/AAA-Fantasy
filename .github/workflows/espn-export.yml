@@ -12,6 +12,9 @@ on:
     paths:
       - 'espn_github_export.py'
       - '.github/workflows/espn-export.yml'
+      # Main-branch model changes must start with a fresh league snapshot.
+      - 'analysis/aaa_engine/**'
+      - '.github/workflows/aaa-forecast.yml'
 
 # Prevent manual and scheduled runs from racing each other.
 concurrency:

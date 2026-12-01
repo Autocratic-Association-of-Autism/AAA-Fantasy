@@ -1,8 +1,9 @@
 name: AAA Refresh Watchdog
 on:
   schedule:
-    # UTC minute 37 is off the busy top of the hour in Eastern Time too.
-    - cron: '37 * * * *'
+    # Two off-hour recovery opportunities; the guard only dispatches when needed.
+    - cron: '17 * * * *'
+    - cron: '47 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
