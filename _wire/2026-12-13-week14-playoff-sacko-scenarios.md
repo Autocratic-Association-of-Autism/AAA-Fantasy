@@ -1,109 +1,107 @@
 ---
-title: "Week 14: Exactly What Each Team Needs to Make the Playoffs"
+title: "Week 14: What Every Team Needs"
 date: 2026-12-13 12:14:00 -0500
 format: wire
 category: "Playoff Picture"
 author: "AAA Insider Newsroom"
-summary: "The exact wins, losses and points tiebreakers for every manager before the regular-season finale."
+summary: "No charts to decipher. Find your name, see the result you need, and check who you must beat on season points."
 draft: false
 ---
 
-*December 13, 2026 · Based on the ESPN export from 8:54 a.m. Eastern, with standings through Week 13.*
+<div class="playoff-guide">
 
-**Six teams make the playoffs; the other four enter the Sacko bracket. Three playoff spots are open.**
+<p class="pg-asof">December 13, 2026 · Standings through Week 13</p>
 
-**Points tiebreaker:** "Outscore" below means **finish with more total fantasy points for the entire regular season, including Week 14**—not necessarily score more in Week 14 alone. Current season totals are at the bottom.
+<div class="pg-key"><strong>6 teams make the playoffs. 4 go to the Sacko bracket.</strong><span>3 playoff spots remain. The tiebreaker is total season fantasy points, including Week 14.</span></div>
 
-## Already decided
+<h2 class="pg-section">Already decided</h2>
 
-- **Glen Hutchins:** In the playoffs, regardless of results.
-- **Ryan Hutchins:** In the playoffs, regardless of results.
-- **Chance Robinson:** In the playoffs, regardless of results.
-- **Louis Swanson:** In the Sacko bracket, regardless of results.
+<div class="pg-decided">
+  <p><strong>Glen</strong> <span class="pg-tag pg-in">IN</span></p>
+  <p><strong>Ryan Hutchins</strong> <span class="pg-tag pg-in">IN</span></p>
+  <p><strong>Chance</strong> <span class="pg-tag pg-in">IN</span></p>
+  <p><strong>Louis</strong> <span class="pg-tag pg-out">SACKO BRACKET</span></p>
+</div>
 
-## Larry Terrell
+<h2 class="pg-section">Still fighting for a playoff spot</h2>
 
-**Win against Macon → PLAYOFFS.** Nothing else matters.
+<section class="pg-team" id="larry">
+ <div class="pg-head"><h3>Larry</h3><span class="pg-score">1,577.98 pts</span></div>
+ <p class="pg-win"><strong>Beat Macon → IN.</strong></p>
+ <details>
+ <summary>If Larry loses, what does he need?</summary>
+ <div class="pg-detail">
+  <p><strong>Zak wins:</strong> Larry must finish ahead of <strong>Casey (if she wins)</strong> and <strong>Frankie (if he wins)</strong> on season points. If both lose, Larry is in.</p>
+  <p><strong>Ryan Mays wins:</strong> Two spots remain. Larry must finish in the top two on season points among <strong>Larry, Zak, Ryan Mays</strong>, plus <strong>Casey or Frankie if either wins</strong>.</p>
+ </div>
+ </details>
+</section>
 
-**Lose to Macon → 6–8**, and you need one of these:
+<section class="pg-team" id="macon">
+ <div class="pg-head"><h3>Macon</h3><span class="pg-score">1,547.82 pts</span></div>
+ <p class="pg-win"><strong>Beat Larry → IN.</strong></p>
+ <details>
+ <summary>If Macon loses, what does he need?</summary>
+ <div class="pg-detail">
+  <p><strong>Zak wins:</strong> Macon must finish ahead of <strong>Casey (if she wins)</strong> and <strong>Frankie (if he wins)</strong> on season points. If both lose, Macon is in.</p>
+  <p><strong>Ryan Mays wins:</strong> Two spots remain. Macon must finish in the top two on season points among <strong>Macon, Zak, Ryan Mays</strong>, plus <strong>Casey or Frankie if either wins</strong>.</p>
+ </div>
+ </details>
+</section>
 
-- **If Zak beats Ryan Mays:** Finish with **more season points than Casey (if she wins)** and **more than Frankie (if he wins)**. If Casey and Frankie both lose, Larry is in.
-- **If Ryan Mays beats Zak:** There are **two spots** for Larry, Zak, Ryan Mays, Casey (if she wins), and Frankie (if he wins). Larry must outscore **at least one** of Zak and Ryan Mays if Casey and Frankie both lose; **at least two** of the three other eligible teams if one wins; or **at least three** of the four if both win.
+<section class="pg-team" id="zak">
+ <div class="pg-head"><h3>Zak</h3><span class="pg-score">1,496.28 pts</span></div>
+ <p class="pg-win"><strong>Beat Ryan Mays → IN.</strong></p>
+ <details>
+ <summary>If Zak loses, what does he need?</summary>
+ <div class="pg-detail">
+  <p>Two spots remain. Zak must finish in the <strong>top two on season points</strong> among:</p>
+  <ul><li>Zak</li><li>Ryan Mays</li><li>Loser of Larry vs. Macon</li><li>Casey, if she wins</li><li>Frankie, if he wins</li></ul>
+ </div>
+ </details>
+</section>
 
-**If you lose and fail the points comparison → Sacko bracket.**
+<section class="pg-team" id="casey">
+ <div class="pg-head"><h3>Casey</h3><span class="pg-score">1,591.46 pts</span></div>
+ <p class="pg-win"><strong>Must beat Ryan Hutchins.</strong> Lose → Sacko bracket.</p>
+ <div class="pg-detail pg-always">
+  <p><strong>If Zak wins:</strong> Casey must finish ahead of the <strong>loser of Larry–Macon</strong> and <strong>Frankie if he wins</strong> on season points.</p>
+  <p><strong>If Ryan Mays wins:</strong> Casey must finish in the <strong>top two</strong> on season points among <strong>Casey, Zak, Ryan Mays, the loser of Larry–Macon</strong>, and <strong>Frankie if he wins</strong>.</p>
+ </div>
+</section>
 
-## Macon Moore
+<section class="pg-team" id="ryan">
+ <div class="pg-head"><h3>Ryan Mays</h3><span class="pg-score">1,473.06 pts</span></div>
+ <p class="pg-win"><strong>Must beat Zak.</strong> Lose → Sacko bracket.</p>
+ <div class="pg-detail pg-always">
+  <p>Two playoff spots remain. Ryan must finish in the <strong>top two on season points</strong> among:</p>
+  <ul><li>Ryan Mays</li><li>Zak</li><li>Loser of Larry vs. Macon</li><li>Casey, if she wins</li><li>Frankie, if he wins</li></ul>
+ </div>
+</section>
 
-**Win against Larry → PLAYOFFS.** Nothing else matters.
+<section class="pg-team" id="frankie">
+ <div class="pg-head"><h3>Frankie</h3><span class="pg-score">1,456.90 pts</span></div>
+ <p class="pg-win"><strong>Must beat Louis.</strong> Lose → Sacko bracket.</p>
+ <div class="pg-detail pg-always">
+  <p><strong>If Zak wins:</strong> Frankie must finish ahead of the <strong>loser of Larry–Macon</strong> and <strong>Casey if she wins</strong> on season points.</p>
+  <p><strong>If Ryan Mays wins:</strong> Frankie must finish in the <strong>top two</strong> on season points among <strong>Frankie, Zak, Ryan Mays, the loser of Larry–Macon</strong>, and <strong>Casey if she wins</strong>.</p>
+ </div>
+</section>
 
-**Lose to Larry → 6–8**, and you need one of these:
+<details class="pg-points">
+ <summary>How many points does each team need to catch the others?</summary>
+ <div class="pg-detail">
+  <p>These are the <strong>Week 14 scoring margins</strong> required to pass a team in full-season points. Each number is what the team behind must score <em>more than</em> the team ahead this week.</p>
+  <ul>
+   <li><strong>Larry:</strong> needs 13.48 more than Casey.</li>
+   <li><strong>Macon:</strong> needs 43.64 more than Casey, or 30.16 more than Larry.</li>
+   <li><strong>Zak:</strong> needs 95.18 more than Casey, 81.70 more than Larry, or 51.54 more than Macon.</li>
+   <li><strong>Ryan Mays:</strong> needs 118.40 more than Casey, 104.92 more than Larry, 74.76 more than Macon, or 23.22 more than Zak.</li>
+   <li><strong>Frankie:</strong> needs 134.56 more than Casey, 121.08 more than Larry, 90.92 more than Macon, 39.38 more than Zak, or 16.16 more than Ryan Mays.</li>
+  </ul>
+  <p>Use only comparisons that matter in your own scenario. An exact tie in season points may require an additional ESPN tiebreak.</p>
+ </div>
+</details>
 
-- **If Zak beats Ryan Mays:** Finish with **more season points than Casey (if she wins)** and **more than Frankie (if he wins)**. If Casey and Frankie both lose, Macon is in.
-- **If Ryan Mays beats Zak:** There are **two spots** for Macon, Zak, Ryan Mays, Casey (if she wins), and Frankie (if he wins). Macon must outscore **at least one** of Zak and Ryan Mays if Casey and Frankie both lose; **at least two** of the three other eligible teams if one wins; or **at least three** of the four if both win.
-
-**If you lose and fail the points comparison → Sacko bracket.**
-
-## Zak Wesolek
-
-**Win against Ryan Mays → PLAYOFFS.** Nothing else matters.
-
-**Lose to Ryan Mays → 6–8.** Two playoff spots remain, and Zak must finish:
-
-- Ahead of **at least one** of **Ryan Mays or the loser of Larry–Macon** if Casey and Frankie both lose.
-- Ahead of **at least two** of those three teams if **either Casey or Frankie wins** (include whichever one wins).
-- Ahead of **at least three** of **Ryan Mays, the loser of Larry–Macon, Casey and Frankie** if Casey and Frankie both win.
-
-**If you lose and fail the points comparison → Sacko bracket.**
-
-## Casey Hutchins
-
-**Must beat Ryan Hutchins.** Lose → Sacko bracket.
-
-If Casey wins, she finishes **6–8**:
-
-- **If Zak beats Ryan Mays:** Casey must finish with **more season points than the loser of Larry–Macon**, AND **more than Frankie if Frankie wins**. If Frankie loses, Casey only needs to beat Larry–Macon's loser on points.
-- **If Ryan Mays beats Zak:** Casey must finish ahead of **at least two** of **Zak, Ryan Mays and the loser of Larry–Macon** if Frankie loses. If Frankie wins, Casey must finish ahead of **at least three** of **Zak, Ryan Mays, the loser of Larry–Macon and Frankie**.
-
-**Win + satisfy the points comparison → PLAYOFFS. Otherwise → Sacko bracket.**
-
-## Ryan Mays
-
-**Must beat Zak.** Lose → Sacko bracket.
-
-If Ryan wins, he finishes **6–8**, with two playoff spots available:
-
-- **If Casey and Frankie both lose:** Ryan must finish with more season points than **at least one** of **Zak or the loser of Larry–Macon**.
-- **If exactly one of Casey/Frankie wins:** Ryan must finish with more season points than **at least two** of **Zak, the loser of Larry–Macon, and whichever of Casey/Frankie wins**.
-- **If Casey and Frankie both win:** Ryan must finish with more season points than **at least three** of **Zak, the loser of Larry–Macon, Casey and Frankie**.
-
-**Win + satisfy the points comparison → PLAYOFFS. Otherwise → Sacko bracket.**
-
-## Frankie Yentz
-
-**Must beat Louis.** Lose → Sacko bracket.
-
-If Frankie wins, he finishes **6–8**:
-
-- **If Zak beats Ryan Mays:** Frankie must finish with **more season points than the loser of Larry–Macon**, AND **more than Casey if Casey wins**. If Casey loses, Frankie only needs to beat Larry–Macon's loser on points.
-- **If Ryan Mays beats Zak:** Frankie must finish ahead of **at least two** of **Zak, Ryan Mays and the loser of Larry–Macon** if Casey loses. If Casey wins, Frankie must finish ahead of **at least three** of **Zak, Ryan Mays, the loser of Larry–Macon and Casey**.
-
-**Win + satisfy the points comparison → PLAYOFFS. Otherwise → Sacko bracket.**
-
-## Points-for entering Week 14
-
-Use these totals **plus each manager's Week 14 fantasy score** to determine who wins the comparisons above.
-
-| Manager | Total points through Week 13 |
-| --- | ---: |
-| Casey | **1,591.46** |
-| Larry | **1,577.98** |
-| Macon | **1,547.82** |
-| Zak | **1,496.28** |
-| Ryan Mays | **1,473.06** |
-| Frankie | **1,456.90** |
-
-**A few key margins:** Casey starts **13.48** ahead of Larry and **43.64** ahead of Macon. Larry starts **30.16** ahead of Macon. Zak starts **23.22** ahead of Ryan Mays. Ryan Mays starts **16.16** ahead of Frankie. To overtake someone, a trailing manager must outscore them **in Week 14** by **more than** that starting deficit.
-
-**Bottom line:** Larry, Macon and Zak clinch with a win. Casey, Frankie and Ryan Mays must win and get the relevant points comparisons above. The remaining teams enter the Sacko bracket; the Sacko itself is decided during the consolation playoffs.
-
-*If any teams finish on exactly the same season-points total, an additional ESPN tiebreak procedure may apply; the scenarios above assume no exact points tie.*
+<p class="pg-foot"><strong>Sacko reminder:</strong> Missing the top six puts a team into the four-team Sacko bracket. The Sacko loser is determined by the consolation playoffs, not the regular-season standings.</p>
+</div>
