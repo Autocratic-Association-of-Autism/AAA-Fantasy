@@ -1151,3 +1151,15 @@ nav a.active{background:#1e293b;color:white}
  .wire-story-content .playoff-guide .pg-team{padding:14px 13px}
  .wire-story-content .playoff-guide .pg-head h3{font-size:21px}
 }
+
+
+/* 2026-12-13: prevent iPhone horizontal page panning in AAA Insider story pages. */
+@media (max-width: 700px) {
+  html, body.ledger-page { width:100%; max-width:100%; overflow-x: clip; }
+  .wire-article-wrap,.wire-article,.wire-story-content {box-sizing:border-box; min-width:0; max-width:100%; overflow-wrap:break-word;}
+  .wire-article-wrap {width:100%;}
+  .wire-article {width:100%; overflow-x:clip;}
+  .wire-story-content table {display:block;max-width:100%;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .wire-story-content th,.wire-story-content td{overflow-wrap:break-word;}
+  .wire-story-content pre,.wire-story-content img,.wire-story-content iframe{max-width:100%;overflow-x:auto;}
+}
