@@ -11,6 +11,7 @@ from .engine import (date,historical,history_index,fit_baseline,predict,train_re
                      train_team_correlation,predictions,current_players,locked_roster,
                      optimize,scenario_sensitivity,simulate_pair,team_key)
 from .validate import validate
+from .postseason import opponent_for_week
 
 
 def summarize(snapshot, week, team_id, as_of, schedule, context=None, sims=30000):
@@ -27,8 +28,8 @@ def summarize(snapshot, week, team_id, as_of, schedule, context=None, sims=30000
     current_week=int(league['current_week'])
     if week < current_week:
         raise ValueError('Past-week optimizer is not a prospective forecast')
-    if week>int(league['regular_season_weeks']):
-        raise ValueError('Playoff weeks require separately verified bracket and rosters')
+    # Permit only the current ESPN-sourced postseason pairing; no guessed future bracket.
+    opponent=opponent_for_week(snapshot,week,team_id)
     if int(schedule.get('week',-1))!=week:
         raise ValueError('BLOCKED: NFL schedule week does not match requested week')
     kickoff=schedule['kickoffs']
@@ -100,12 +101,9 @@ def summarize(snapshot, week, team_id, as_of, schedule, context=None, sims=30000
                       'locked':locked,'excluded':excluded,'risk_flags':risk,'best':best,
                       'sensitivity':sensitivity,'player_means':{str(k):round(v,2) for k,v in means.items()},
                       '_means':means,'_pool':pool}
-    target=next((s for s in snapshot['Season_Schedule'] if s['week']==week and team_id in (s['team_a_id'],s['team_b_id'])),None)
-    if target is None: raise ValueError('No scheduled regular season matchup')
-    opponent=target['team_b_id'] if target['team_a_id']==team_id else target['team_a_id']
     matchup=None
-    a,b=rosters[team_id],rosters[opponent]
-    if a['best'] and b['best']:
+    a,b=rosters[team_id],rosters.get(opponent)
+    if b is not None and a['best'] and b['best']:
         both=a['_pool']+b['_pool']; meta={p['pid']:p for p in both}; means={**a['_means'],**b['_means']}
         matchup={'opponent_id':opponent,'opponent':b['team'],
                  'model':simulate_pair(a['best']['lineup'],b['best']['lineup'],means,meta,err,rho,sims),
@@ -127,6 +125,9 @@ def summarize(snapshot, week, team_id, as_of, schedule, context=None, sims=30000
                          'Current ESPN injury labels may not be valid for future weeks; official inactive checks are required.',
                          'Sensitivity cases are explicitly hypothetical, not weighted predictive scenarios.',
                          'Weather and opponent DVOA are NOT independently obtained or validated.'],
+            'season_phase':'POSTSEASON' if week>int(league['regular_season_weeks']) else 'REGULAR_SEASON',
+            'matchup_source':'ESPN_CURRENT_BOX_SCORE' if week>int(league['regular_season_weeks']) else 'ESPN_REGULAR_SEASON_SCHEDULE',
+            'verified_opponent_id':opponent, 'verified_bye':opponent is None,
             'all_rosters':rosters, 'your_team_id':team_id,'opponent':matchup}
 
 

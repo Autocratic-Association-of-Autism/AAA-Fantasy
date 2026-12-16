@@ -345,8 +345,11 @@ def run(repo, token, export_run_id=0, output_dir='forecast_output', week=None):
     except Exception as error:
         season_test={"status":"BLOCKED_SEASON_REPLAY","reason":str(error),"model_version":SEASON_VERSION,"promotion_eligible":False}
     try:
-        season_live=season_report(snapshot,season_snapshot,forecast,schedule,stats,season_cutoff,
-            forecast["calibration"]["shrink"],forecast["calibration"]["recent"],manager_live,transaction_live)
+        if week>int(snapshot["League"][0]["regular_season_weeks"]):
+            season_live={"status":"REGULAR_SEASON_COMPLETE_POSTSEASON_PATH_MODEL_NOT_VALIDATED","model_version":SEASON_VERSION,"promotion_eligible":False,"reason":"Use current verified pairings; do not reseed a completed regular season or simulate hypothetical future opponents."}
+        else:
+            season_live=season_report(snapshot,season_snapshot,forecast,schedule,stats,season_cutoff,
+                forecast["calibration"]["shrink"],forecast["calibration"]["recent"],manager_live,transaction_live)
     except Exception as error:
         season_live={"status":"BLOCKED_SEASON_FORECAST","reason":str(error),"model_version":SEASON_VERSION,"promotion_eligible":False}
     for report in (season_test,season_live):
