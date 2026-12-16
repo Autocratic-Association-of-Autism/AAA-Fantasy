@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 from espn_api.football import League
 from analysis.aaa_engine.scoring_rules import extract_scoring_rules
+from analysis.aaa_engine.postseason import calendar_phase, actual_pairings
 
 LEAGUE_ID = 1438350867
 SEASON = 2026
@@ -44,7 +45,7 @@ swid = os.environ["ESPN_SWID"].strip()
 espn_s2 = os.environ["ESPN_S2"].strip()
 league = League(league_id=LEAGUE_ID, year=SEASON, swid=swid, espn_s2=espn_s2)
 
-rows = {k: [] for k in ["League","Teams","Season_Schedule","Current_Rosters","Free_Agents","Draft","Weekly_Matchups","Weekly_Lineups","Transactions","Errors","Scoring_Rules"]}
+rows = {k: [] for k in ["League","Teams","Season_Schedule","Current_Rosters","Free_Agents","Draft","Weekly_Matchups","Weekly_Lineups","Transactions","Errors","Scoring_Rules","Postseason_Matchups","Matchup_Periods"]}
 settings = getattr(league, "settings", None)
 current_week = int(getattr(league, "current_week", 1) or 1)
 
@@ -92,8 +93,10 @@ for t in league.teams:
 # We intentionally do not fetch future box scores or treat projected/zero points as results.
 try:
     reg_weeks = int(getattr(settings, "reg_season_count", 0) or 0)
-    if reg_weeks < current_week:
-        raise ValueError(f"Unexpected regular season length: {reg_weeks}")
+    rows["League"][0]["season_phase"] = calendar_phase(current_week, reg_weeks)
+    for period, weeks in (getattr(settings, "matchup_periods", {}) or {}).items():
+        for scoring_week in weeks:
+            rows["Matchup_Periods"].append({"matchup_period_id":int(period),"scoring_week":int(scoring_week),"period_weeks":len(weeks)})
     teams_by_id = {int(t.team_id): t for t in league.teams}
     seen_matchups = set()
     for t in league.teams:
@@ -159,20 +162,42 @@ for week in range(1, current_week + 1):
     try:
         for box in league.box_scores(week):
             home, away = getattr(box, "home_team", None), getattr(box, "away_team", None)
-            rows["Weekly_Matchups"].append({
+            matchup = {
                 "week": week, "home_team_id": getattr(home, "team_id", "") if home else "", "home_team": team_name(home),
                 "away_team_id": getattr(away, "team_id", "") if away else "", "away_team": team_name(away),
                 "home_score": getattr(box, "home_score", ""), "away_score": getattr(box, "away_score", ""),
                 "home_projected": getattr(box, "home_projected", ""), "away_projected": getattr(box, "away_projected", ""),
                 "is_playoff": getattr(box, "is_playoff", ""), "matchup_type": getattr(box, "matchup_type", ""),
-            })
+            }
+            if week > reg_weeks:
+                period = next((p for p in rows["Matchup_Periods"] if p["scoring_week"]==week), {})
+                matchup["matchup_period_id"] = period.get("matchup_period_id")
+                matchup["period_weeks"] = period.get("period_weeks")
+                matchup["score_basis"] = "ESPN_BOX_SCORE_UNVERIFIED_WEEKLY_OR_AGGREGATE" if period.get("period_weeks") != 1 else "ESPN_SINGLE_WEEK_BOX_SCORE"
+                rows["Postseason_Matchups"].append(matchup)
+            if home is not None and away is not None:
+                rows["Weekly_Matchups"].append(matchup)
+            elif week <= reg_weeks:
+                raise ValueError("Regular-season box score missing an opponent")
             for side, t, lineup in [("home", home, getattr(box, "home_lineup", []) or []), ("away", away, getattr(box, "away_lineup", []) or [])]:
+                if t is None:
+                    continue
                 for p in lineup:
                     r = {"week": week, "side": side, "team_id": getattr(t, "team_id", "") if t else "", "team_name": team_name(t), "owners": owner_text(t) if t else ""}
                     r.update(player_row(p))
                     rows["Weekly_Lineups"].append(r)
     except Exception as e:
         rows["Errors"].append({"section": f"box_scores_week_{week}", "error": str(e)})
+
+if current_week > reg_weeks:
+    if any(x["section"] == f"box_scores_week_{current_week}" for x in rows["Errors"]):
+        raise ValueError("Current postseason box scores unavailable; no usable playoff snapshot")
+    pairs, byes, missing = actual_pairings(rows["Postseason_Matchups"],current_week,teams_by_id)
+    rows["Season_Schedule"].extend(pairs)
+    rows["League"][0]["postseason_bye_team_ids"] = byes
+    rows["League"][0]["postseason_unrepresented_team_ids"] = missing
+    rows["League"][0]["postseason_pairing_source"] = "ESPN_CURRENT_BOX_SCORE"
+    print(f"Verified current postseason pairings: {len(pairs)}; byes: {len(byes)}; unrepresented: {len(missing)}")
 
 try:
     offset, page_size, seen = 0, 100, set()

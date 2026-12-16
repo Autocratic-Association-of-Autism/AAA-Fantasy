@@ -470,3 +470,6 @@ Workflow scheduler delays remain possible; no exact three-hour SLA.
 Forecasts publish snapshot age and reject exports more than 240 minutes old
 or future-dated; ages over 180 minutes are labeled delayed. No changes to
 model scoring, historical-backtest schedule, or GroupMe publication.
+
+### Postseason data transition
+The regular-season schedule remains exactly 70 games; current postseason two-sided box-score pairings are appended with is_regular_season=false and explicit ESPN source. Single-sided entries remain in Postseason_Matchups as byes, with no fabricated opponent. Export ESPN matchup-period mapping and retain raw ESPN postseason scores with a warning when weekly versus aggregate scope is unverified. Current-week playoff optimizer uses only ESPN-observed pairs; no invented future brackets or regular-season reseeding. Multi-week Sacko score aggregation and full postseason probability calibration require separate validation.
